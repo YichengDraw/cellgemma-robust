@@ -1,0 +1,7 @@
+cellgemma-robust
+
+Independent software. The expression decoder and generation prompts adapt the
+CellGemma model card by Google DeepMind, distributed under Apache License 2.0.
+https://huggingface.co/google/cellgemma-e4b
+This project adds a NumPy implementation, rank and length corrections, decoding
+constraints, diagnostics and grouped calibration. Model weights are separate.

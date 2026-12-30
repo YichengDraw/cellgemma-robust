@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cellgemma-robust"
+version = "0.2.0"
+description = "Drop-in clean decoder, repeat-masking logits processor, SMILES guard, and grouped calibration for Google CellGemma"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "YichengDraw" }]
+keywords = ["cellgemma", "single-cell", "perturbation", "bioinformatics", "smiles", "decoder"]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "scikit-learn>=1.3",
+    "safetensors>=0.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/YichengDraw/cellgemma-robust"
+Repository = "https://github.com/YichengDraw/cellgemma-robust"
+Issues = "https://github.com/YichengDraw/cellgemma-robust/issues"
+
+[project.optional-dependencies]
+torch = ["torch>=2.4", "transformers>=5.6", "huggingface_hub>=1.0"]
+chem = ["rdkit>=2023.9"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+cellgemma-robust = "cellgemma_robust.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
